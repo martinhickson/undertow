@@ -33,6 +33,11 @@ on:
         required: false
         default: 'io.github.martinhickson'
         type: string
+      commit_rewritten_group_id:
+        description: 'Commit the rewritten groupId on the release branch and tag that commit. Off tags the source groupId.'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   release:
@@ -265,6 +270,7 @@ jobs:
           mvn deploy -DskipTests -DaltDeploymentRepository=github::default::$REPO_URL
 
       - name: Restore source groupId
+        if: github.event.inputs.commit_rewritten_group_id != 'true'
         env:
           CENTRAL_GROUP_ID: ${{ github.event.inputs.central_group_id }}
         run: |
@@ -281,10 +287,15 @@ jobs:
           echo "restored poms"
 
       - name: Commit version change
+        env:
+          COMMIT_REWRITTEN_GROUP_ID: ${{ github.event.inputs.commit_rewritten_group_id }}
+          CENTRAL_GROUP_ID: ${{ github.event.inputs.central_group_id }}
         run: |
           git add -A
           if git diff --staged --quiet; then
             echo "No changes to commit"
+          elif [ "${COMMIT_REWRITTEN_GROUP_ID}" = "true" ]; then
+            git commit -m "Set version to ${{ github.event.inputs.version }} and groupId to ${CENTRAL_GROUP_ID}."
           else
             git commit -m "Set version to ${{ github.event.inputs.version }}"
           fi
