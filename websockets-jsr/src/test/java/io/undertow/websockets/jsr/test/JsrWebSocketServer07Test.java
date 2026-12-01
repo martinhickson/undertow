@@ -117,8 +117,7 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + NetworkUtils.formatPossibleIpv6Address(DefaultServer.getHostAddress("default")) + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new BinaryWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(BinaryWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
         assertNull(cause.get());
         client.destroy();
     }
@@ -149,8 +148,7 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new BinaryWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(BinaryWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
         assertNull(cause.get());
         client.destroy();
     }
@@ -181,8 +179,7 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new TextWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(TextWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
         assertNull(cause.get());
         client.destroy();
     }
@@ -228,9 +225,8 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new BinaryWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(BinaryWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
-        assertEquals(DONE, latch2.getIoFuture().await());
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
+        assertEquals(DONE, latch2.getIoFuture().await(10, TimeUnit.SECONDS));
 
         SendResult result = sendResult.get();
         Assert.assertNotNull(result);
@@ -275,9 +271,8 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new TextWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(TextWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
-        assertEquals(DONE, latch2.getIoFuture().await());
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
+        assertEquals(DONE, latch2.getIoFuture().await(10, TimeUnit.SECONDS));
 
         SendResult result = sendResult.get();
         Assert.assertNotNull(result);
@@ -353,8 +348,7 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new TextWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(TextWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
 
         sendResult.get();
                 /* FIXME .wait(4000);
@@ -401,8 +395,7 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new BinaryWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(BinaryWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
         assertNull(cause.get());
         client.destroy();
     }
@@ -444,8 +437,7 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new TextWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(TextWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
         assertNull(cause.get());
         client.destroy();
     }
@@ -471,8 +463,7 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new PingWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(PongWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
         assertNull(cause.get());
         client.destroy();
     }
@@ -513,9 +504,8 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new CloseWebSocketFrame(code, reasonText), new FrameChecker(CloseWebSocketFrame.class, payload.array(), latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
-        clientLatch.await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
+        assertTrue(clientLatch.await(10, TimeUnit.SECONDS));
         assertEquals(code, reason.get().getCloseCode().getCode());
         assertEquals(reasonText, reason.get().getReasonPhrase());
         assertEquals(1, closeCount.get());
@@ -560,7 +550,7 @@ public class JsrWebSocketServer07Test {
         client.connect();
         client.send(new CloseWebSocketFrame(code, null), new FrameChecker(CloseWebSocketFrame.class, payload.array(), latch));
         assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
-        clientLatch.await();
+        assertTrue(clientLatch.await(10, TimeUnit.SECONDS));
         assertEquals(code, reason.get().getCloseCode().getCode());
         assertEquals("", reason.get().getReasonPhrase());
         assertEquals(1, closeCount.get());
@@ -598,8 +588,7 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new BinaryWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(BinaryWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
         assertNull(cause.get());
         client.destroy();
     }
@@ -637,8 +626,7 @@ public class JsrWebSocketServer07Test {
         WebSocketTestClient client = new WebSocketTestClient(getVersion(), new URI("ws://" + DefaultServer.getHostAddress("default") + ":" + DefaultServer.getHostPort("default") + "/"));
         client.connect();
         client.send(new TextWebSocketFrame(Unpooled.wrappedBuffer(payload)), new FrameChecker(TextWebSocketFrame.class, payload, latch));
-        //FIXME UNDERTOW-1862 assertEquals(DONE, latch.getIoFuture().await());
-        latch.getIoFuture().await();
+        assertEquals(DONE, latch.getIoFuture().await(10, TimeUnit.SECONDS));
         assertNull(cause.get());
         client.destroy();
     }
