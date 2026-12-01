@@ -20,7 +20,7 @@ package io.undertow.conduits;
 import java.io.IOException;
 
 interface BytesCounter<T extends IOException> {
-    BytesCounter<IOException> NULL = new BytesCounter<>() {
+    BytesCounter<IOException> NULL = new BytesCounter<IOException>() {
         @Override
         public void increment() {
             // does nothing
