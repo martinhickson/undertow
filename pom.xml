@@ -26,9 +26,9 @@
         <version>35</version>
     </parent>
 
-    <groupId>io.undertow</groupId>
+    <groupId>io.github.martinhickson</groupId>
     <artifactId>undertow-parent</artifactId>
-    <version>2.2.19.Final</version>
+    <version>2.2.19.18-bravura-18</version>
 
     <name>Undertow</name>
     <description>Undertow</description>
@@ -44,9 +44,9 @@
     </licenses>
 
     <scm>
-        <connection>scm:git://github.com/undertow-io/undertow.git</connection>
-        <developerConnection>scm:git://github.com/undertow-io/undertow.git</developerConnection>
-        <url>https://github.com/undertow-io/undertow</url>
+        <connection>scm:https://github.com/martinhickson/undertow.git</connection>
+        <developerConnection>scm:https://github.com/martinhickson/undertow.git</developerConnection>
+        <url>https://github.com/martinhickson/undertow</url>
     </scm>
 
     <properties>
@@ -312,13 +312,13 @@
             <!-- Modules in this project -->
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-core</artifactId>
                 <version>${project.version}</version>
                 <type>test-jar</type>
@@ -326,38 +326,38 @@
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-examples</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-examples-jakarta</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-servlet</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-servlet-jakarta</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-servlet-jakarta</artifactId>
                 <version>${project.version}</version>
                 <type>test-jar</type>
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-servlet</artifactId>
                 <version>${project.version}</version>
                 <type>test-jar</type>
@@ -365,19 +365,19 @@
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-websockets-jsr</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-websockets-jsr-jakarta</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>io.undertow</groupId>
+                <groupId>io.github.martinhickson</groupId>
                 <artifactId>undertow-benchmarks</artifactId>
                 <version>${project.version}</version>
             </dependency>
