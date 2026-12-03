@@ -1,0 +1,61 @@
+name: Upload release jars to GitHub Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing GitHub release tag to publish'
+        required: true
+        type: string
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+
+      - name: Publish undertow-core from the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          stage=$(mktemp -d)
+          gh release download "$TAG" --repo "${{ github.repository }}" --dir "$stage" \
+            --pattern "undertow-core-${TAG}.jar" \
+            --pattern "undertow-core-${TAG}-sources.jar" \
+            --pattern "undertow-core-${TAG}-javadoc.jar"
+          mkdir -p "$stage/meta"
+          unzip -p "$stage/undertow-core-${TAG}.jar" \
+            META-INF/maven/io.github.martinhickson/undertow-core/pom.xml \
+            > "$stage/meta/pom.xml"
+          cat > "$stage/settings.xml" <<EOF
+          <settings>
+            <servers>
+              <server>
+                <id>github</id>
+                <username>${{ github.actor }}</username>
+                <password>\${GH_TOKEN}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
+          cd "$stage"
+          mvn -s settings.xml org.apache.maven.plugins:maven-deploy-plugin:2.8.2:deploy-file \
+            -DgroupId=io.github.martinhickson \
+            -DartifactId=undertow-core \
+            -Dversion="$TAG" \
+            -Dpackaging=jar \
+            -Dfile="undertow-core-${TAG}.jar" \
+            -DpomFile=meta/pom.xml \
+            -Dsources="undertow-core-${TAG}-sources.jar" \
+            -Djavadoc="undertow-core-${TAG}-javadoc.jar" \
+            -DrepositoryId=github \
+            -Durl="https://maven.pkg.github.com/${{ github.repository }}"
